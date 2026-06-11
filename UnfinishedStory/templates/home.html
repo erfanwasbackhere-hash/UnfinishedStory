@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>داستان ناتمام</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>✨ داستان ناتمام</h1>
+        <p class="subtitle">یه سوال هر روز، یه جواب از تو، یه پنجره به دنیای هم</p>
+
+        <div class="card">
+            <h2>شروع کن</h2>
+            <form action="/create" method="POST">
+                <button type="submit" class="btn primary">یه اتاق جدید بساز</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>وارد شو</h2>
+            <p>اگه کد دعوت داری، اینجا بنویس:</p>
+            <form action="/join" method="POST">
+                <input type="text" name="code" placeholder="کد ۶ حرفی" maxlength="6" class="input-code" autocomplete="off" required>
+                <button type="submit" class="btn secondary">ورود</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>سوال امروز</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="room-header">
+            <span class="code-badge">کد: {{ code }}</span>
+        </div>
+
+        <div class="question-card">
+            <div class="question-number">سوال شماره {{ question_idx + 1 }}</div>
+            <p class="question-text">{{ question }}</p>
+        </div>
+
+        {% if user_answer %}
+            <div class="answer-status">
+                <p>✅ جواب تو ثبت شد.</p>
+                {% if both_answered %}
+                    <p class="reveal-label">جواب تو:</p>
+                    <p class="answer-text">{{ user_answer.answer_text }}</p>
+                    <p class="reveal-label">جواب اون یکی:</p>
+                    <p class="answer-text">{{ other_answer.answer_text }}</p>
+                {% else %}
+                    <p class="waiting">⏳ منتظر جواب طرف مقابل هستیم...</p>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="answer-form">
+                <textarea id="answerInput" placeholder="جوابت رو اینجا بنویس..." rows="3"></textarea>
+                <button onclick="submitAnswer()" class="btn primary">ثبت جواب</button>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        async function submitAnswer() {
+            const answer = document.getElementById('answerInput').value.trim();
+            if (!answer) return;
+            const res = await fetch('/answer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    code: '{{ code }}',
+                    question_idx: {{ question_idx }},
+                    answer: answer
+                })
+            });
+            if (res.ok) location.reload();
+        }
+    </script>
+</body>
+</html>
